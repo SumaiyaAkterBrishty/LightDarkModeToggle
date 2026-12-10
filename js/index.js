@@ -1,27 +1,26 @@
-let black =document.getElementById("black");
-let white =document.getElementById("white");
+let toggleBtn = document.getElementById("toggleBtn");
+
+let heading = document.getElementById("heading");
 
 
-black.addEventListener("click",()=>{
+toggleBtn.addEventListener("click", () => {
 
-  document.body.style.background ="black";
+    document.body.classList.toggle("dark");
 
-  document.body.style.color ="white";
+    if (document.body.classList.contains("dark")) {
 
-  white.classList.remove("d-none");
+        heading.innerText = "Dark Mode";
 
-  black.classList.add("d-none");
+        toggleBtn.innerText = "Light Mode";
 
-})
+    }
 
-white.addEventListener("click",()=>{
+    else {
 
-  document.body.style.background ="white";
+        heading.innerText = "Light Mode";
 
-  document.body.style.color ="black";
+        toggleBtn.innerText = "Dark Mode";
 
-  black.classList.remove("d-none");
+    }
 
-  white.classList.add("d-none");
-
-})
+});
